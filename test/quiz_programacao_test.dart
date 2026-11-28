@@ -1,8 +1,7 @@
-import 'package:quiz_programacao/quiz_programacao.dart';
+import 'package:quiz_programacao/perguntas.dart';
 import 'package:test/test.dart';
 
 void main() {
-  test('calculate', () {
-    expect(calculate(), 42);
-  });
+  print(perguntas[0]['enunciado']);
+  print(perguntas[0]['alternativas']['B']);
 }
