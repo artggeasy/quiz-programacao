@@ -24,3 +24,15 @@ final List<Map<String, dynamic>> perguntas = [
     'explicacao':'O for repete um bloco várias vezes. O if e o switch escolhem caminhos, e o return devolve um valor de uma função.',
   },
 ];
+
+String compara_resp (String resp, String letra, String explicacao){
+  if(resp == letra){
+    return "Parabéns você acertou!";
+  }else{
+    return "Errou, $explicacao";
+  }
+}
+
+String saudacoes(String nome){
+  return "\nOla $nome, seja bem vindo(a), esse é o Quiz da Programação!\nBoa sorte.....S2";
+}
