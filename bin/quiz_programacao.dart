@@ -1,5 +1,14 @@
 import 'package:quiz_programacao/quiz_programacao.dart' as quiz_programacao;
+import 'dart:io';
 
-void main(List<String> arguments) {
-  print('Hello world: ${quiz_programacao.calculate()}!');
+
+void main() {
+  print("#################################");
+  print("#           BEM VINDO           #");
+  print("#          A O QUIZ DA          #");
+  print("#          PROGAMAÇÃO           #");
+  print("#################################");
+  print("\nComo você se chama: ");
+  String? nome = stdin.readLineSync();
+  print("\nOlá $nome seja bem vindo(a)!");
 }
