@@ -25,11 +25,13 @@ final List<Map<String, dynamic>> perguntas = [
   },
 ];
 
-String compara_resp (String resp, String letra, String explicacao){
+bool compara_resp(String nome, String resp, String letra, String explicacao){
   if(resp == letra){
-    return "Parabéns você acertou!";
+    print("Parabéns $nome você acertou!");
+    return true;
   }else{
-    return "Errou, $explicacao";
+    print("Errou $nome, $explicacao");
+    return false;
   }
 }
 

@@ -10,6 +10,7 @@ void main() {
   print("#################################");
   print("\nComo você se chama: ");
   String? nome = (stdin.readLineSync() ?? '').trim().toUpperCase();
+  int acertos = 0;
   print(saudacoes(nome));
   for (var pergunta in perguntas){
     print("\n");
@@ -19,6 +20,16 @@ void main() {
     }
     print("\nDigite sua resposta $nome (A,B,C,D): ");
     String resp = (stdin.readLineSync() ?? '').trim().toUpperCase();
-    print(compara_resp(resp, pergunta['correta'], pergunta['explicacao']));
+    if(!pergunta['alternativas'].containsKey(resp)){print('Opção inválida! Tente de novo.');} 
+      while(!pergunta['alternativas'].containsKey(resp)){
+        resp = (stdin.readLineSync() ?? '').trim().toUpperCase();
+        if (!pergunta['alternativas'].containsKey(resp)) {
+          print('Opção inválida! Tente de novo.');
+        }
+      }
+    if(compara_resp(nome, resp, pergunta['correta'], pergunta['explicacao'])){
+      acertos++;
+    }
   }
+  print("$nome, voce acertou ${acertos}/4 questões e pontuou:${acertos*25} pontos");
 }
